@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator ISO</title>
+</head>
+<body>
+
+<h1>Kalkulator tolerancji ISO</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Oblicz</button>
+</form>
+
+{% if min_dim is not None %}
+    <h2>Wynik:</h2>
+    <p>Minimalny: {{ min_dim }} mm</p>
+    <p>Maksymalny: {{ max_dim }} mm</p>
+{% endif %}
+
+</body>
+</html>
+

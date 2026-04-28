@@ -1,0 +1,26 @@
+<h1>Kalkulator tolerancji ISO - zakres średnic</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Oblicz</button>
+</form>
+
+{% if results %}
+<table border="1">
+    <tr>
+        <th>Nominal (mm)</th>
+        <th>Pasowanie</th>
+        <th>Min (mm)</th>
+        <th>Max (mm)</th>
+    </tr>
+    {% for nom, tol, min_dim, max_dim in results %}
+    <tr>
+        <td>{{ nom }}</td>
+        <td>{{ tol }}</td>
+        <td>{{ min_dim }}</td>
+        <td>{{ max_dim }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
